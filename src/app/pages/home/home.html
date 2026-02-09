@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <h2 class="fw-bold mb-4">Highlight</h2>
+  
+  <div class="row">
+    @for (item of courses; track item.courseId) {
+      
+      @if (item.promote === true) {
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm border-0" style="background-color: #f0f0f0;">
+            
+            <div class="bg-white border-bottom text-center p-3" style="height: 180px;">
+              <img [src]="item.courseImage" class="img-fluid h-100" alt="course image">
+            </div>
+            
+            <div class="card-body">
+              <h5 class="card-title text-center py-2 mb-3 bg-secondary text-white">{{ item.title }}</h5>
+              
+              <p class="card-text border p-2 bg-white small" style="min-height: 70px;">
+                {{ item.description }}
+              </p>
+              
+              <p class="text-start mb-1"><strong>{{ item.lecturer }}</strong></p>
+              
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="small">{{ item.duration }} ชม.</span>
+                <button class="btn btn-primary btn-sm px-3">รายละเอียด</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <div class="text-end mt-2">
+    <a href="/course" class="text-decoration-none text-dark small fw-bold">หลักสูตรทั้งหมด...</a>
+  </div>
+</div>

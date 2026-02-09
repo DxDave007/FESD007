@@ -1,0 +1,102 @@
+<div class="container mt-4">
+  <h2 class="fw-bold mb-4">Courses</h2>
+
+  @for (item of allCourses; track item.courseId) {
+    <div class="card mb-4 border-0 shadow-sm" style="background-color: #f0f0f0;">
+      <div class="row g-0">
+        <div class="col-md-4 bg-white d-flex align-items-center justify-content-center p-3" style="min-height: 200px;">
+          <img [src]="item.courseImage" class="img-fluid" alt="courseImage">
+        </div>
+
+        <div class="col-md-8">
+          <div class="card-body p-4">
+            <h4 class="fw-bold">{{ item.title }}</h4>
+            <p class="mb-2">{{ item.description }}</p>
+            <p class="mb-1"><strong>ผู้สอน:</strong> {{ item.lecturer }}</p>
+            <p class="mb-1"><strong>ระยะเวลา:</strong> {{ item.duration }} ชม.</p>
+            <p class="mb-3"><strong>หมวดหมู่:</strong> {{ item.category }}</p>
+            
+            <button class="btn btn-primary px-4" style="background-color: #283593;">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+
+<div class="container mt-4">
+  <h2 class="fw-bold mb-4">Courses Management</h2>
+
+  <div class="p-4 mb-4" style="background-color: #e0e0e0; border-radius: 8px;">
+    <table class="table table-bordered bg-white">
+      <thead class="table-secondary">
+        <tr>
+          <th>Course ID</th><th>Title</th><th>Lecturer</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of allCourses; track c.courseId) {
+          <tr>
+            <td>{{ c.courseId }}</td>
+            <td>{{ c.title }}</td>
+            <td>{{ c.lecturer }}</td>
+            <td>
+              <button class="btn btn-danger btn-sm" (click)="deleteCourse(c.courseId)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12">
+      <label>Course ID:</label>
+      <input type="number" class="form-control bg-light border-0" [(ngModel)]="courseInput.courseId">
+    </div>
+    <div class="col-12">
+      <label>Title:</label>
+      <input type="text" class="form-control bg-light border-0" [(ngModel)]="courseInput.title">
+    </div>
+    <div class="col-12">
+      <label>Description:</label>
+      <input type="text" class="form-control bg-light border-0" [(ngModel)]="courseInput.description">
+    </div>
+    <div class="col-12">
+      <label>Lecturer:</label>
+      <input type="text" class="form-control bg-light border-0" [(ngModel)]="courseInput.lecturer">
+    </div>
+    
+    <div class="col-md-6">
+      <label>Duration:</label>
+      <input type="number" class="form-control bg-light border-0" [(ngModel)]="courseInput.duration">
+    </div>
+    <div class="col-md-6">
+      <label>Category:</label>
+      <select class="form-select bg-light border-0" [(ngModel)]="courseInput.category">
+        <option value="Basic">Basic</option>
+        <option value="Graphics">Graphics</option>
+        <option value="Coding">Coding</option>
+      </select>
+    </div>
+
+    <div class="col-12">
+      <label class="d-block">Promote:</label>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="promote" [value]="true" [(ngModel)]="courseInput.promote">
+        <label class="form-check-label">Yes</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="promote" [value]="false" [(ngModel)]="courseInput.promote">
+        <label class="form-check-label">No</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 pb-5">
+    <button class="btn btn-dark px-4 me-2" (click)="addCourse()">Add</button>
+    <button class="btn btn-dark px-4 me-2">Update</button>
+    <button class="btn btn-danger px-4">Delete All</button>
+  </div>
+</div>
